@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-23
+
+### Added
+- Initial JetBrains IntelliJ Platform plugin targeting RubyMine and all IntelliJ Platform 2025.2+ IDEs.
+- Bundled TextMate grammar (`EmailTextMateBundleProvider`) synced from `mariozaizar/vscode-email` for `.eml`, `.mbox`, `.mbx`, `.mboxz`, and `.msg` files.
+- Native IntelliJ Platform LSP integration (`com.intellij.modules.lsp`) launching `mariozaizar/email-language-server` via `EMAIL_LANGUAGE_SERVER_PATH`, `PATH`, or SHA-256-verified GitHub Release auto-download.
+- Light and dark 40×40 SVG JetBrains Marketplace icons (`pluginIcon.svg`, `pluginIcon_dark.svg`).
+- Unit tests for language server resolution, SHA-256 verification, and TextMate bundle extraction.
+- GitHub Actions CI (`check`, `buildPlugin`, `verifyPlugin`) and automated release/Marketplace publishing workflows.
+
+[Unreleased]: https://github.com/mariozaizar/jetbrains-email/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/mariozaizar/jetbrains-email/releases/tag/v0.1.0

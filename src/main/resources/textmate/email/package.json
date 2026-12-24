@@ -1,0 +1,43 @@
+{
+  "name": "email",
+  "displayName": "Email",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "email",
+        "aliases": [
+          "Email",
+          "email",
+          "EML",
+          "MBOX"
+        ],
+        "extensions": [
+          ".eml",
+          ".msg",
+          ".mbx",
+          ".mbox",
+          ".mboxz"
+        ],
+        "firstLine": "^(?:From \\S+|(?:Return-Path|Delivered-To|Received|(?:MIME|Mime)-Version|Message-(?:ID|Id)|From|To|Subject|Date):[ \\t])",
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "email",
+        "scopeName": "text.eml",
+        "path": "./syntaxes/email.tmLanguage.json",
+        "embeddedLanguages": {
+          "text.html.basic": "html",
+          "text.xml": "xml",
+          "source.json": "json",
+          "source.diff": "diff"
+        }
+      }
+    ]
+  }
+}

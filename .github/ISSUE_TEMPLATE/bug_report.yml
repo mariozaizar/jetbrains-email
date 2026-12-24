@@ -1,0 +1,53 @@
+name: Bug report
+description: Report incorrect highlighting, LSP startup issues, folding/structure issues, or plugin bugs
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue!
+        **Security vulnerabilities** should not be reported here — please use [GitHub Private Vulnerability Reporting](https://github.com/mariozaizar/jetbrains-email/security/advisories/new) instead.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+      placeholder: e.g. A folded header isn't highlighted as expected, or email-language-server failed to start in RubyMine.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal email sample
+      description: Paste a minimal, sanitized `.eml` snippet that reproduces the issue (remove any private data).
+      render: email
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: JetBrains IDE, plugin version, Node.js version & OS
+      description: Include your OS, JetBrains IDE & build number, plugin version, and Node.js version.
+      placeholder: e.g. RubyMine 2026.2, jetbrains-email v0.1.0, Node 22.14, macOS 15
+    validations:
+      required: true
+
+  - type: input
+    id: theme
+    attributes:
+      label: Color scheme
+      description: Optional — helpful for highlighting or hover contrast issues.
+      placeholder: e.g. Islands Dark, Islands Light, Darcula, IntelliJ Light
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots, IDE log excerpts (`Help | Show Log in Finder/Explorer`), or extra notes.
+    validations:
+      required: false

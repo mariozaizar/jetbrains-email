@@ -1,0 +1,13 @@
+<idea-plugin>
+    <id>io.github.mariozaizar.email</id>
+    <name>Email</name>
+    <vendor url="https://github.com/mariozaizar/jetbrains-email">Mario Zaizar</vendor>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.plugins.textmate</depends>
+    <depends optional="true" config-file="email-lsp.xml">com.intellij.modules.lsp</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <textmate.bundleProvider implementation="io.github.mariozaizar.email.EmailTextMateBundleProvider"/>
+    </extensions>
+</idea-plugin>
