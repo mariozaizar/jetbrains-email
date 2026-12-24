@@ -1,0 +1,19 @@
+package io.github.mariozaizar.email
+
+import com.intellij.openapi.vfs.VirtualFile
+
+object EmailConstants {
+    const val PLUGIN_ID = "io.github.mariozaizar.email"
+    const val DEFAULT_SERVER_VERSION = "v0.1.0"
+    const val SERVER_ASSET_NAME = "email-language-server.cjs"
+    const val SERVER_CHECKSUM_ASSET_NAME = "email-language-server.cjs.sha256"
+    const val SERVER_BINARY_NAME = "email-language-server"
+    const val RELEASE_BASE_URL = "https://github.com/mariozaizar/email-language-server/releases/download"
+
+    val SUPPORTED_EXTENSIONS: Set<String> = setOf("eml", "mbox", "mbx", "mboxz", "msg")
+
+    fun isEmailFile(file: VirtualFile): Boolean {
+        val ext = file.extension?.lowercase() ?: return false
+        return ext in SUPPORTED_EXTENSIONS
+    }
+}
