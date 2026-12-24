@@ -34,5 +34,5 @@ Invoke via **Show Context Actions** (`Option+Enter` / `Alt+Enter`):
 
 ## Packaging & Security
 
-- Works across all JetBrains IDEs based on IntelliJ Platform **2025.2+** from a single plugin package.
+- Works across all JetBrains IDEs based on IntelliJ Platform **2026.1.4+** from a single plugin package.
 - Zero extra JVM runtime dependencies; `email-language-server.cjs` downloads are strictly verified against published SHA-256 checksums before execution.
