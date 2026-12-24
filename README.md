@@ -24,7 +24,7 @@ See **[FEATURES.md](FEATURES.md)** for the full feature overview.
 
 ## Installation
 
-Install **Email** (`io.github.mariozaizar.email`) from **[JetBrains Marketplace](https://plugins.jetbrains.com/)** (Settings | Plugins | Marketplace), or download the pre-built `.zip` from **[GitHub Releases](https://github.com/mariozaizar/jetbrains-email/releases/latest)** and use **Install Plugin from Disk...**.
+Install **Email** (`io.github.mariozaizar.email`) from **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37689-email)** (Settings | Plugins | Marketplace), or download the pre-built `.zip` from **[GitHub Releases](https://github.com/mariozaizar/jetbrains-email/releases/latest)** and use **Install Plugin from Disk...**.
 
 Requires IntelliJ Platform **2025.2+** (build `252+`) and **Node.js 20+** for `email-language-server`.
 
