@@ -7,6 +7,8 @@
 
 ## JetBrains Marketplace
 
+Install directly from **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37689-email)**, or from inside your IDE:
+
 1. Open **Settings / Preferences | Plugins | Marketplace** in RubyMine or any JetBrains IDE.
 2. Search for **Email** (`io.github.mariozaizar.email`) and click **Install**.
 3. Restart the IDE if prompted.
