@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- A JetBrains IDE based on **IntelliJ Platform 2025.2+** (build `252+`), including **RubyMine**, **IntelliJ IDEA**, **WebStorm**, **PyCharm**, **GoLand**, **Rider**, **PhpStorm**, or **CLion**.
+- A JetBrains IDE based on **IntelliJ Platform 2026.1.4+** (build `261.26222+`), including **RubyMine**, **IntelliJ IDEA**, **WebStorm**, **PyCharm**, **GoLand**, **Rider**, **PhpStorm**, or **CLion**.
 - **Node.js 20+** available on `PATH` (or configured via `NODE_BINARY`) to run `email-language-server`.
 
 ## JetBrains Marketplace

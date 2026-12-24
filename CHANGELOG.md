@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
+### Changed
+- Migrated native LSP integration to the IntelliJ Platform 2026.1.4+ client API (`LspIntegrationProvider`, `LspClientStarter`, `ProjectWideLspClientDescriptor`, and `platform.lsp.integrationProvider`), resolving all 7 deprecated API warnings reported by IntelliJ Plugin Verifier on 2026.1.5+, 2026.2, and 2026.3.
+- Updated minimum supported platform build to `261.26222` (IntelliJ Platform 2026.1.4+) and build SDK target to `2026.1.5`.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added
@@ -17,5 +23,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Unit tests for language server resolution, SHA-256 verification, and TextMate bundle extraction.
 - GitHub Actions CI (`check`, `buildPlugin`, `verifyPlugin`) and automated release/Marketplace publishing workflows.
 
-[Unreleased]: https://github.com/mariozaizar/jetbrains-email/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/jetbrains-email/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/mariozaizar/jetbrains-email/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mariozaizar/jetbrains-email/releases/tag/v0.1.0

@@ -19,8 +19,8 @@ dependencies {
         val targetIde = providers.gradleProperty("ide").orNull?.lowercase()
         when {
             !localIdePath.isNullOrBlank() -> local(localIdePath)
-            targetIde == "idea" -> intellijIdeaUltimate("2025.2")
-            else -> rubymine("2025.2")
+            targetIde == "idea" -> intellijIdea("2026.1.5")
+            else -> rubymine("2026.1.5")
         }
         bundledPlugin("org.jetbrains.plugins.textmate")
         testFramework(TestFrameworkType.Platform)
@@ -49,7 +49,7 @@ intellijPlatform {
         }
 
         ideaVersion {
-            sinceBuild = "252"
+            sinceBuild = "261.26222"
         }
 
         vendor {

@@ -3,13 +3,13 @@ package io.github.mariozaizar.email.lsp
 import com.intellij.execution.configurations.GeneralCommandLine
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFile
-import com.intellij.platform.lsp.api.ProjectWideLspServerDescriptor
+import com.intellij.platform.lsp.api.ProjectWideLspClientDescriptor
 import io.github.mariozaizar.email.EmailConstants
 
 class EmailLspServerDescriptor(
     project: Project,
     private val resolver: EmailLanguageServerResolver = EmailLanguageServerResolver(),
-) : ProjectWideLspServerDescriptor(project, "Email") {
+) : ProjectWideLspClientDescriptor(project, "Email") {
 
     override fun isSupportedFile(file: VirtualFile): Boolean = EmailConstants.isEmailFile(file)
 
