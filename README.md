@@ -12,6 +12,7 @@ RFC 5322, MIME, and MBOX email language support for **RubyMine**, **IntelliJ IDE
 - In-place Base64, Quoted-Printable, and RFC 2047 decode/encode actions.
 - Safe attachment extraction.
 - Visual Markdown + Mermaid delivery hop reports.
+- Built-in email Templates (`eml-plain`, `eml-html`, `eml-multipart`) for rapid `.eml` authoring.
 - Consistent email address & display-name anonymization.
 
 See **[FEATURES.md](FEATURES.md)** for the full feature overview.

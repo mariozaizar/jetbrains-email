@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-25
+
+### Added
+- Built-in email Templates (`eml-plain`, `eml-html`, `eml-multipart`) scoped to email files (`.eml`, `.mbox`, `.mbx`, `.mboxz`, `.msg`) via `EmailTemplateContextType` and `liveTemplates/Email.xml`, with auto-formatted RFC 5322 `Date:` values.
+- Unit tests validating `EmailConstants.isEmailFileName` and the bundled Templates XML definition.
+
 ## [0.2.0] - 2026-12-24
 
 ### Changed
@@ -23,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Unit tests for language server resolution, SHA-256 verification, and TextMate bundle extraction.
 - GitHub Actions CI (`check`, `buildPlugin`, `verifyPlugin`) and automated release/Marketplace publishing workflows.
 
-[Unreleased]: https://github.com/mariozaizar/jetbrains-email/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/jetbrains-email/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/mariozaizar/jetbrains-email/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/mariozaizar/jetbrains-email/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mariozaizar/jetbrains-email/releases/tag/v0.1.0
