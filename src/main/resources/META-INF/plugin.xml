@@ -11,5 +11,47 @@
         <textmate.bundleProvider implementation="io.github.mariozaizar.email.EmailTextMateBundleProvider"/>
         <defaultLiveTemplates file="/liveTemplates/Email.xml"/>
         <liveTemplateContext contextId="EMAIL" implementation="io.github.mariozaizar.email.EmailTemplateContextType"/>
+        <applicationConfigurable
+                parentId="tools"
+                instance="io.github.mariozaizar.email.settings.EmailSettingsConfigurable"
+                id="io.github.mariozaizar.email.settings"
+                displayName="Email"/>
+        <notificationGroup id="Email" displayType="BALLOON"/>
     </extensions>
+
+    <actions>
+        <group id="io.github.mariozaizar.email.EmailMenu"
+               text="Email"
+               description="Email inspection, transform, and template actions"
+               popup="true">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="io.github.mariozaizar.email.PreviewEmail"
+                    class="io.github.mariozaizar.email.preview.EmailPreviewAction"
+                    text="Preview Contents"
+                    description="Open a sanitized preview of the current email file"/>
+            <separator/>
+            <group id="io.github.mariozaizar.email.PrimaryLspGroup" compact="true"/>
+            <separator/>
+            <group id="io.github.mariozaizar.email.TransformLspGroup" compact="true"/>
+            <separator/>
+            <group id="io.github.mariozaizar.email.TemplatesMenu"
+                   text="Templates"
+                   description="Insert RFC 5322 email templates"
+                   popup="true">
+                <action id="io.github.mariozaizar.email.InsertPlainTextEmail"
+                        class="io.github.mariozaizar.email.actions.InsertPlainTextEmailAction"
+                        text="New Plain-Text Email"
+                        description="Insert a Plain-Text Email (.eml) template"/>
+                <action id="io.github.mariozaizar.email.InsertHtmlEmail"
+                        class="io.github.mariozaizar.email.actions.InsertHtmlEmailAction"
+                        text="New HTML Email"
+                        description="Insert an HTML Email (.eml) template"/>
+                <action id="io.github.mariozaizar.email.InsertMultipartEmail"
+                        class="io.github.mariozaizar.email.actions.InsertMultipartEmailAction"
+                        text="New Multipart Email"
+                        description="Insert a Multipart Email (.eml) template"/>
+            </group>
+        </group>
+    </actions>
 </idea-plugin>

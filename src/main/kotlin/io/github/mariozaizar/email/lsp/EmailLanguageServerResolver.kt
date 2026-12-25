@@ -28,11 +28,23 @@ class EmailLanguageServerResolver(
     private val cacheRoot: Path = defaultCacheRoot(),
     private val downloader: (String) -> ByteArray = ::defaultDownload,
     private val pathFinder: (String) -> Path? = ::defaultFindOnPath,
-    private val nodeResolver: () -> String = { resolveNodeExecutable(env, pathFinder) },
+    private val configuredServerPath: String = "",
+    private val configuredNodePath: String = "",
+    private val configuredVersion: String = "",
+    private val nodeResolver: () -> String = { resolveNodeExecutable(env, pathFinder, configuredNodePath) },
 ) {
     private val logger = Logger.getInstance(EmailLanguageServerResolver::class.java)
 
     fun resolveCommandLine(): GeneralCommandLine {
+        val settingOverride = configuredServerPath.trim()
+        if (settingOverride.isNotEmpty()) {
+            val overridePath = Path.of(settingOverride)
+            if (Files.isRegularFile(overridePath)) {
+                return buildCommandLineForScriptOrBinary(overridePath)
+            }
+            logger.warn("Configured email-language-server path does not exist: $settingOverride")
+        }
+
         val envOverride = env["EMAIL_LANGUAGE_SERVER_PATH"]?.trim().orEmpty()
         if (envOverride.isNotEmpty()) {
             val overridePath = Path.of(envOverride)
@@ -47,7 +59,8 @@ class EmailLanguageServerResolver(
             return GeneralCommandLine(pathBinary.toString(), "--stdio")
         }
 
-        val version = env["EMAIL_LS_VERSION"]?.trim()?.takeIf { it.isNotEmpty() }
+        val version = configuredVersion.trim().takeIf { it.isNotEmpty() }
+            ?: env["EMAIL_LS_VERSION"]?.trim()?.takeIf { it.isNotEmpty() }
             ?: EmailConstants.DEFAULT_SERVER_VERSION
         val bundlePath = ensureCachedBundle(version)
         return GeneralCommandLine(nodeResolver(), bundlePath.toString(), "--stdio")
@@ -117,7 +130,13 @@ class EmailLanguageServerResolver(
         internal fun resolveNodeExecutable(
             env: Map<String, String> = System.getenv(),
             pathFinder: (String) -> Path? = ::defaultFindOnPath,
+            configuredNodePath: String = "",
         ): String {
+            val settingNode = configuredNodePath.trim()
+            if (settingNode.isNotEmpty() && Files.isRegularFile(Path.of(settingNode))) {
+                return settingNode
+            }
+
             val envNode = env["NODE_BINARY"]?.trim().orEmpty()
             if (envNode.isNotEmpty() && Files.isRegularFile(Path.of(envNode))) {
                 return envNode
