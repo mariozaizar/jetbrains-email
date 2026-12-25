@@ -60,10 +60,15 @@ jobs:
             --generate-notes
 
       - name: Publish to JetBrains Marketplace
-        if: steps.check_tag.outputs.exists == 'false' && env.PUBLISH_TOKEN != ''
+        if: steps.check_tag.outputs.exists == 'false'
         env:
           PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
           CERTIFICATE_CHAIN: ${{ secrets.CERTIFICATE_CHAIN }}
           PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
           PRIVATE_KEY_PASSWORD: ${{ secrets.PRIVATE_KEY_PASSWORD }}
-        run: ./gradlew publishPlugin --existing-version-strategy=skip
+        run: |
+          if [ -z "$PUBLISH_TOKEN" ]; then
+            echo "PUBLISH_TOKEN secret is not set; skipping JetBrains Marketplace publish."
+            exit 0
+          fi
+          ./gradlew publishPlugin
