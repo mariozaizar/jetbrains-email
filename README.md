@@ -6,14 +6,16 @@ RFC 5322, MIME, and MBOX email language support for **RubyMine**, **IntelliJ IDE
 
 ## Features
 
-- Syntax highlighting for `.eml`, `.mbox`, `.mbx`, `.mboxz`, and `.msg` files via bundled TextMate grammar.
-- Structure view, breadcrumbs, and MIME/header code folding.
-- Hover previews for timestamps, RFC 2047 headers, and Base64 blocks.
+- Syntax highlighting for `.eml`, `.mbox`, `.mbx`, `.mboxz`, and `.msg` files.
+- Structure view, breadcrumbs, and smart code folding.
+- Hover previews for timestamps, encoded headers, and Base64 blocks.
+- Sanitized in-IDE email preview (`Email -> Preview Contents`).
 - In-place Base64, Quoted-Printable, and RFC 2047 decode/encode actions.
 - Safe attachment extraction.
 - Visual Markdown + Mermaid delivery hop reports.
-- Built-in email Templates (`eml-plain`, `eml-html`, `eml-multipart`) for rapid `.eml` authoring.
-- Consistent email address & display-name anonymization.
+- Consistent email address and display-name anonymization.
+- Built-in email templates for Plain-Text, HTML, and Multipart messages.
+- Configurable settings under **Settings | Tools | Email**.
 
 See **[FEATURES.md](FEATURES.md)** for the full feature overview.
 

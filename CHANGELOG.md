@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-25
+
+### Added
+- Native **Email** right-click and **Tools | Email** submenu matching `vscode-email` (`Preview Contents`, `Save Attachment`, `See Delivery Report`, `Anonymize Email Addresses`, `Base64`, `Quoted-Printable`, `Encoded-Words`, and `Templates`).
+- Sanitized in-IDE JCEF email preview (`Email -> Preview Contents` in the editor context menu and **Tools | Email**) with decoded RFC 2047 headers, `cid:` inline images, attachment badges, and remote tracking images blocked by default.
+- IDE Settings page under **Settings | Tools | Email** (`EmailSettingsConfigurable` / `EmailSettingsState`) to toggle hover previews, allow/block remote preview images, enable/disable `email-language-server`, and configure custom server path, Node.js path, and release version pinning.
+- Unit tests for `EmailPreviewRenderer` (HTML sanitization, remote image blocking, `cid:` resolution, attachments) and settings-based LSP resolution precedence.
+
 ## [0.3.0] - 2026-12-25
 
 ### Added
@@ -29,7 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Unit tests for language server resolution, SHA-256 verification, and TextMate bundle extraction.
 - GitHub Actions CI (`check`, `buildPlugin`, `verifyPlugin`) and automated release/Marketplace publishing workflows.
 
-[Unreleased]: https://github.com/mariozaizar/jetbrains-email/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/jetbrains-email/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/mariozaizar/jetbrains-email/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/mariozaizar/jetbrains-email/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/mariozaizar/jetbrains-email/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mariozaizar/jetbrains-email/releases/tag/v0.1.0

@@ -2,4 +2,66 @@
     <extensions defaultExtensionNs="com.intellij">
         <platform.lsp.integrationProvider implementation="io.github.mariozaizar.email.lsp.EmailLspServerSupportProvider"/>
     </extensions>
+
+    <actions>
+        <action id="io.github.mariozaizar.email.SaveAttachment"
+                class="io.github.mariozaizar.email.actions.SaveAttachmentAction"
+                text="Save Attachment"
+                description="Extract and save the MIME attachment at cursor or selection">
+            <add-to-group group-id="io.github.mariozaizar.email.PrimaryLspGroup" anchor="last"/>
+        </action>
+        <action id="io.github.mariozaizar.email.SeeDeliveryReport"
+                class="io.github.mariozaizar.email.actions.SeeDeliveryReportAction"
+                text="See Delivery Report"
+                description="Generate a visual Markdown and Mermaid delivery hop report">
+            <add-to-group group-id="io.github.mariozaizar.email.PrimaryLspGroup" anchor="last"/>
+        </action>
+        <action id="io.github.mariozaizar.email.AnonymizeEmailAddresses"
+                class="io.github.mariozaizar.email.actions.AnonymizeEmailAddressesAction"
+                text="Anonymize Email Addresses"
+                description="Consistently redact real email addresses and display names">
+            <add-to-group group-id="io.github.mariozaizar.email.PrimaryLspGroup" anchor="last"/>
+        </action>
+
+        <group id="io.github.mariozaizar.email.Base64Menu"
+               text="Base64"
+               description="Base64 decode and encode actions"
+               popup="true">
+            <add-to-group group-id="io.github.mariozaizar.email.TransformLspGroup" anchor="last"/>
+            <action id="io.github.mariozaizar.email.DecodeBase64"
+                    class="io.github.mariozaizar.email.actions.DecodeBase64Action"
+                    text="Decode Base64"
+                    description="Decode Base64 text in place"/>
+            <action id="io.github.mariozaizar.email.EncodeBase64"
+                    class="io.github.mariozaizar.email.actions.EncodeBase64Action"
+                    text="Encode Base64"
+                    description="Encode selected text or line as 76-column MIME Base64"/>
+        </group>
+
+        <group id="io.github.mariozaizar.email.QuotedPrintableMenu"
+               text="Quoted-Printable"
+               description="Quoted-Printable decode and encode actions"
+               popup="true">
+            <add-to-group group-id="io.github.mariozaizar.email.TransformLspGroup" anchor="last"/>
+            <action id="io.github.mariozaizar.email.DecodeQuotedPrintable"
+                    class="io.github.mariozaizar.email.actions.DecodeQuotedPrintableAction"
+                    text="Decode Quoted-Printable"
+                    description="Decode Quoted-Printable text in place"/>
+            <action id="io.github.mariozaizar.email.EncodeQuotedPrintable"
+                    class="io.github.mariozaizar.email.actions.EncodeQuotedPrintableAction"
+                    text="Encode Quoted-Printable"
+                    description="Encode selected text or line as Quoted-Printable"/>
+        </group>
+
+        <group id="io.github.mariozaizar.email.EncodedWordsMenu"
+               text="Encoded-Words"
+               description="RFC 2047 Encoded-Words actions"
+               popup="true">
+            <add-to-group group-id="io.github.mariozaizar.email.TransformLspGroup" anchor="last"/>
+            <action id="io.github.mariozaizar.email.DecodeEncodedWords"
+                    class="io.github.mariozaizar.email.actions.DecodeEncodedWordsAction"
+                    text="Decode Encoded-Words"
+                    description="Decode RFC 2047 encoded-words in place"/>
+        </group>
+    </actions>
 </idea-plugin>
