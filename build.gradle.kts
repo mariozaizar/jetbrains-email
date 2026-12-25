@@ -37,6 +37,7 @@ intellijPlatform {
             <br/><br/>
             <ul>
                 <li><b>Syntax highlighting</b> for <code>.eml</code>, <code>.mbox</code>, <code>.mbx</code>, <code>.mboxz</code>, and <code>.msg</code> files via a bundled TextMate grammar with embedded HTML, XML, JSON, and Diff support.</li>
+                <li><b>Built-in Templates</b> (<code>eml-plain</code>, <code>eml-html</code>, <code>eml-multipart</code>) for rapid <code>.eml</code> authoring with auto-formatted RFC 5322 dates.</li>
                 <li><b>Language Server intelligence</b> powered by <code>email-language-server</code>: hover previews for Base64 blocks, RFC 2047 headers, and timestamps; Structure view &amp; breadcrumbs; MIME folding; code actions; delivery hop reports; and PII anonymization.</li>
             </ul>
         """.trimIndent()

@@ -32,7 +32,16 @@ Invoke via **Show Context Actions** (`Option+Enter` / `Alt+Enter`):
 - **Delivery Report**: Turn `Received:` hop headers into a visual Markdown report with relay delay tables and Mermaid flowcharts.
 - **Anonymize Email Addresses**: Consistently replace real email addresses, display names, and body mentions with realistic fake identities while keeping MIME structure intact.
 
+## Templates
+
+Type any abbreviation in an email file (`.eml`, `.mbox`, `.mbx`, `.mboxz`, `.msg`) and press `Tab` to expand:
+
+- `eml-plain` (**Email: Insert Plain-Text Email**): Plain-text RFC 5322 email (`text/plain; charset="UTF-8"`) with auto-formatted RFC 5322 `Date:`.
+- `eml-html` (**Email: Insert HTML Email**): HTML email (`text/html; charset="UTF-8"`) with a ready-to-edit document body.
+- `eml-multipart` (**Email: Insert Multipart Email**): `multipart/mixed` email with `multipart/alternative` (plain-text + HTML) and a sample Base64 attachment.
+
 ## Packaging & Security
 
 - Works across all JetBrains IDEs based on IntelliJ Platform **2026.1.4+** from a single plugin package.
+- Published automatically to JetBrains Marketplace and GitHub Releases via GitHub Actions.
 - Zero extra JVM runtime dependencies; `email-language-server.cjs` downloads are strictly verified against published SHA-256 checksums before execution.

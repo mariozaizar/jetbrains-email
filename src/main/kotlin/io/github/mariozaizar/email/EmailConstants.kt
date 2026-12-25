@@ -16,4 +16,10 @@ object EmailConstants {
         val ext = file.extension?.lowercase() ?: return false
         return ext in SUPPORTED_EXTENSIONS
     }
+
+    fun isEmailFileName(fileName: String): Boolean {
+        val dotIndex = fileName.lastIndexOf('.')
+        if (dotIndex < 0 || dotIndex == fileName.lastIndex) return false
+        return fileName.substring(dotIndex + 1).lowercase() in SUPPORTED_EXTENSIONS
+    }
 }

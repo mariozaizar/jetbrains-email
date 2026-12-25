@@ -1,0 +1,48 @@
+<templateSet group="Email">
+  <template name="eml-plain"
+            value="From: Sender &lt;$FROM$&gt;&#10;To: Recipient &lt;$TO$&gt;&#10;Date: $DATE$&#10;Subject: $SUBJECT$&#10;Message-ID: &lt;$MSG_ID$@example.com&gt;&#10;MIME-Version: 1.0&#10;Content-Type: text/plain; charset=&quot;UTF-8&quot;&#10;Content-Transfer-Encoding: 8bit&#10;&#10;$END$"
+            description="Email: Insert Plain-Text Email"
+            toReformat="false"
+            toShortenFQNames="false">
+    <variable name="FROM" expression="" defaultValue="&quot;sender@example.com&quot;" alwaysStopAt="true"/>
+    <variable name="TO" expression="" defaultValue="&quot;recipient@example.com&quot;" alwaysStopAt="true"/>
+    <variable name="DATE" expression="date(&quot;EEE, dd MMM yyyy HH:mm:ss Z&quot;)" defaultValue="&quot;Fri, 25 Dec 2026 12:00:00 +0000&quot;" alwaysStopAt="true"/>
+    <variable name="SUBJECT" expression="" defaultValue="&quot;Hello from jetbrains-email&quot;" alwaysStopAt="true"/>
+    <variable name="MSG_ID" expression="" defaultValue="&quot;msg-1&quot;" alwaysStopAt="true"/>
+    <context>
+      <option name="EMAIL" value="true"/>
+    </context>
+  </template>
+
+  <template name="eml-html"
+            value="From: Sender &lt;$FROM$&gt;&#10;To: Recipient &lt;$TO$&gt;&#10;Date: $DATE$&#10;Subject: $SUBJECT$&#10;Message-ID: &lt;$MSG_ID$@example.com&gt;&#10;MIME-Version: 1.0&#10;Content-Type: text/html; charset=&quot;UTF-8&quot;&#10;Content-Transfer-Encoding: 8bit&#10;&#10;&lt;!DOCTYPE html&gt;&#10;&lt;html&gt;&#10;&lt;body&gt;&#10;  &lt;p&gt;$END$&lt;/p&gt;&#10;&lt;/body&gt;&#10;&lt;/html&gt;"
+            description="Email: Insert HTML Email"
+            toReformat="false"
+            toShortenFQNames="false">
+    <variable name="FROM" expression="" defaultValue="&quot;sender@example.com&quot;" alwaysStopAt="true"/>
+    <variable name="TO" expression="" defaultValue="&quot;recipient@example.com&quot;" alwaysStopAt="true"/>
+    <variable name="DATE" expression="date(&quot;EEE, dd MMM yyyy HH:mm:ss Z&quot;)" defaultValue="&quot;Fri, 25 Dec 2026 12:00:00 +0000&quot;" alwaysStopAt="true"/>
+    <variable name="SUBJECT" expression="" defaultValue="&quot;Hello from jetbrains-email&quot;" alwaysStopAt="true"/>
+    <variable name="MSG_ID" expression="" defaultValue="&quot;msg-1&quot;" alwaysStopAt="true"/>
+    <context>
+      <option name="EMAIL" value="true"/>
+    </context>
+  </template>
+
+  <template name="eml-multipart"
+            value="From: Sender &lt;$FROM$&gt;&#10;To: Recipient &lt;$TO$&gt;&#10;Date: $DATE$&#10;Subject: $SUBJECT$&#10;Message-ID: &lt;$MSG_ID$@example.com&gt;&#10;MIME-Version: 1.0&#10;Content-Type: multipart/mixed; boundary=&quot;mixed-boundary&quot;&#10;&#10;--mixed-boundary&#10;Content-Type: multipart/alternative; boundary=&quot;alt-boundary&quot;&#10;&#10;--alt-boundary&#10;Content-Type: text/plain; charset=&quot;UTF-8&quot;&#10;Content-Transfer-Encoding: 8bit&#10;&#10;$PLAIN_BODY$&#10;&#10;--alt-boundary&#10;Content-Type: text/html; charset=&quot;UTF-8&quot;&#10;Content-Transfer-Encoding: 8bit&#10;&#10;&lt;!DOCTYPE html&gt;&#10;&lt;html&gt;&#10;&lt;body&gt;&#10;  &lt;p&gt;$END$&lt;/p&gt;&#10;&lt;/body&gt;&#10;&lt;/html&gt;&#10;&#10;--alt-boundary--&#10;--mixed-boundary&#10;Content-Type: text/plain; charset=&quot;UTF-8&quot;; name=&quot;$FILENAME$&quot;&#10;Content-Disposition: attachment; filename=&quot;$FILENAME$&quot;&#10;Content-Transfer-Encoding: base64&#10;&#10;SGVsbG8gZnJvbSBhdHRhY2htZW50IQ==&#10;--mixed-boundary--"
+            description="Email: Insert Multipart Email"
+            toReformat="false"
+            toShortenFQNames="false">
+    <variable name="FROM" expression="" defaultValue="&quot;sender@example.com&quot;" alwaysStopAt="true"/>
+    <variable name="TO" expression="" defaultValue="&quot;recipient@example.com&quot;" alwaysStopAt="true"/>
+    <variable name="DATE" expression="date(&quot;EEE, dd MMM yyyy HH:mm:ss Z&quot;)" defaultValue="&quot;Fri, 25 Dec 2026 12:00:00 +0000&quot;" alwaysStopAt="true"/>
+    <variable name="SUBJECT" expression="" defaultValue="&quot;Hello from jetbrains-email&quot;" alwaysStopAt="true"/>
+    <variable name="MSG_ID" expression="" defaultValue="&quot;msg-1&quot;" alwaysStopAt="true"/>
+    <variable name="PLAIN_BODY" expression="" defaultValue="&quot;Hello, this is a multipart test email.&quot;" alwaysStopAt="true"/>
+    <variable name="FILENAME" expression="" defaultValue="&quot;note.txt&quot;" alwaysStopAt="true"/>
+    <context>
+      <option name="EMAIL" value="true"/>
+    </context>
+  </template>
+</templateSet>
