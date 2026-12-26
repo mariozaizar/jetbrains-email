@@ -4,7 +4,8 @@ import com.intellij.openapi.vfs.VirtualFile
 
 object EmailConstants {
     const val PLUGIN_ID = "io.github.mariozaizar.email"
-    const val DEFAULT_SERVER_VERSION = "v0.1.0"
+    const val DEFAULT_SERVER_VERSION = "v0.4.1"
+    const val DEFAULT_SERVER_SHA256 = "1e7462dd3bd6bdfb6c4723431be005b0d69f6f198f4b8e0ba81ad6f4a12cb43d"
     const val SERVER_ASSET_NAME = "email-language-server.cjs"
     const val SERVER_CHECKSUM_ASSET_NAME = "email-language-server.cjs.sha256"
     const val SERVER_BINARY_NAME = "email-language-server"

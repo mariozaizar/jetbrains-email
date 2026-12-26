@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-26
+
+### Added
+- **Automated `email-language-server` Sync Workflow (`.github/workflows/sync-email-language-server.yml`)**: Checks weekly (and via manual dispatch) for new releases of [`mariozaizar/email-language-server`](https://github.com/mariozaizar/email-language-server), verifies the release bundle SHA-256 checksum, updates `EmailConstants.kt`, and opens or updates a Pull Request.
+
+### Changed
+- **Default Language Server (`email-language-server@v0.4.1`)**: Bumped `DEFAULT_SERVER_VERSION` from `v0.1.0` to `v0.4.1` and added a pinned `DEFAULT_SERVER_SHA256` digest in `EmailConstants.kt` so default downloads are verified against a committed checksum without trusting remote `.sha256` files alone.
+
 ## [0.4.0] - 2026-12-25
 
 ### Added
@@ -37,7 +45,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Unit tests for language server resolution, SHA-256 verification, and TextMate bundle extraction.
 - GitHub Actions CI (`check`, `buildPlugin`, `verifyPlugin`) and automated release/Marketplace publishing workflows.
 
-[Unreleased]: https://github.com/mariozaizar/jetbrains-email/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/jetbrains-email/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/mariozaizar/jetbrains-email/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/mariozaizar/jetbrains-email/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/mariozaizar/jetbrains-email/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/mariozaizar/jetbrains-email/compare/v0.1.0...v0.2.0

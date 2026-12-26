@@ -31,6 +31,7 @@ class EmailLanguageServerResolver(
     private val configuredServerPath: String = "",
     private val configuredNodePath: String = "",
     private val configuredVersion: String = "",
+    private val pinnedSha256: String = EmailConstants.DEFAULT_SERVER_SHA256,
     private val nodeResolver: () -> String = { resolveNodeExecutable(env, pathFinder, configuredNodePath) },
 ) {
     private val logger = Logger.getInstance(EmailLanguageServerResolver::class.java)
@@ -76,9 +77,13 @@ class EmailLanguageServerResolver(
         Files.createDirectories(versionDir)
         val releaseBase = "${EmailConstants.RELEASE_BASE_URL}/$version"
         val bundleBytes = downloader("$releaseBase/${EmailConstants.SERVER_ASSET_NAME}")
-        val checksumBytes = downloader("$releaseBase/${EmailConstants.SERVER_CHECKSUM_ASSET_NAME}")
+        val expectedChecksum = if (version == EmailConstants.DEFAULT_SERVER_VERSION && pinnedSha256.isNotEmpty()) {
+            pinnedSha256
+        } else {
+            downloader("$releaseBase/${EmailConstants.SERVER_CHECKSUM_ASSET_NAME}").decodeToString()
+        }
 
-        verifySha256(bundleBytes, checksumBytes.decodeToString())
+        verifySha256(bundleBytes, expectedChecksum)
 
         val tmpFile = Files.createTempFile(versionDir, ".email-ls-", ".tmp")
         try {

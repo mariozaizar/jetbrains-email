@@ -53,7 +53,41 @@ class EmailLanguageServerResolverTest {
     }
 
     @Test
-    fun `downloads and verifies SHA-256 cached bundle`() {
+    fun `downloads and verifies pinned SHA-256 for default release`() {
+        val tempDir = Files.createTempDirectory("email-ls-pinned-test")
+        try {
+            val payload = "// email-language-server pinned bundle\n".toByteArray()
+            val expectedSha = EmailLanguageServerResolver.sha256Hex(payload)
+            var downloads = 0
+
+            val resolver = EmailLanguageServerResolver(
+                env = emptyMap(),
+                cacheRoot = tempDir.resolve("cache"),
+                downloader = {
+                    downloads++
+                    payload
+                },
+                pathFinder = { null },
+                pinnedSha256 = expectedSha,
+                nodeResolver = { "/opt/homebrew/bin/node" },
+            )
+
+            val first = resolver.resolveCommandLine()
+            assertEquals("/opt/homebrew/bin/node", first.exePath)
+            assertTrue(first.parametersList.list.first().endsWith("email-language-server.cjs"))
+            assertEquals("--stdio", first.parametersList.list.last())
+            assertEquals(1, downloads)
+
+            // Second call uses cached bundle without re-downloading
+            resolver.resolveCommandLine()
+            assertEquals(1, downloads)
+        } finally {
+            tempDir.toFile().deleteRecursively()
+        }
+    }
+
+    @Test
+    fun `downloads and verifies remote SHA-256 for custom version`() {
         val tempDir = Files.createTempDirectory("email-ls-download-test")
         try {
             val payload = "// email-language-server bundle\n".toByteArray()
@@ -68,6 +102,7 @@ class EmailLanguageServerResolverTest {
                     if (url.endsWith(".sha256")) checksum.toByteArray() else payload
                 },
                 pathFinder = { null },
+                configuredVersion = "v9.9.9",
                 nodeResolver = { "/opt/homebrew/bin/node" },
             )
 
@@ -99,6 +134,7 @@ class EmailLanguageServerResolverTest {
                     if (url.endsWith(".sha256")) badChecksum.toByteArray() else payload
                 },
                 pathFinder = { null },
+                configuredVersion = "v9.9.9",
                 nodeResolver = { "node" },
             )
 
