@@ -36,6 +36,7 @@ The grammar and LSP server live in their own standalone repositories:
 
 ## Pull Request & Contribution Rules
 
+- **AI Contribution Policy**: All AI-assisted contributions must follow [AI_POLICY.md](AI_POLICY.md) (human accountability, local verification, human communication, and no unattended bot submissions).
 - **Branch Protection & Direct Pushes**: AI agents must **never** push commits directly to the default branch (`main`). All work must be developed on a dedicated feature or topic branch and submitted via a Pull Request.
 - **No Self-Merging**: AI agents must **never** merge Pull Requests into `main`. Merging is reserved for human maintainers, as merging to `main` automatically triggers `.github/workflows/release.yml`.
 - **Focused Scope**: Keep changes focused on a single feature, fix, or enhancement.
